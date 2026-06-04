@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>CampusEats | Dịch Vụ Đặt Đồ Ăn Trực Tuyến Quanh Trường Số 1 Cho Sinh Viên</title>
+  <meta name="description" content="Đặt đồ ăn online siêu tốc từ các quán ngon quanh trường Đại học Bách Khoa, Quốc Gia. Giao tận tay phòng Ký túc xá, Thư viện, Giảng đường. Ưu đãi freeship sinh viên, mã giảm giá độc quyền cho các sĩ tử thức đêm học bài!">
+  <meta name="keywords" content="đặt đồ ăn sinh viên, đồ ăn quanh trường, ship đồ ăn ký túc xá, cơm trưa bách khoa, trà sữa quanh trường, ăn vặt đêm sinh viên, campuseats, đặt cơm sinh viên giá rẻ">
+  <meta name="author" content="CampusEats Team">
+  <meta name="robots" content="index, follow">
+  
+  <!-- Favicon / FontAwesome Icons -->
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/562/562678.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Design Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER SECTION & FLOATING NAVIGATION
+       ========================================================================== -->
+  <header class="header glass-panel" id="mainHeader">
+    <div class="container">
+      <!-- Brand Logo -->
+      <a href="#" class="logo" id="brandLogo">
+        <div class="logo-icon">C</div>
+        <div class="logo-text">
+          CampusEats
+          <span>Đồ Ăn Quanh Trường</span>
+        </div>
+      </a>
+      
+      <!-- Campus Hub Delivery Selection Dropdown -->
+      <div class="location-picker" id="campusPicker" title="Chọn địa điểm nhận hàng trong trường">
+        <i class="fas fa-map-marker-alt"></i>
+        <select class="location-select" id="campusLocationSelect" onchange="updateCampusLocation()">
+          <option value="KTX_B10">Ký túc xá B10 (Dorm B10)</option>
+          <option value="TV_TQB" selected>Thư viện Tạ Quang Bửu</option>
+          <option value="GD_D3">Giảng đường D3-D5</option>
+          <option value="C_PARABOL">Cổng Parabol Giải Phóng</option>
+          <option value="C_TDN">Cổng Trần Đại Nghĩa</option>
+          <option value="NHA_TD">Nhà thi đấu Bách Khoa</option>
+        </select>
+      </div>
+      
+      <!-- Actions Bar (Theme, Cart) -->
+      <div class="nav-actions">
+        <button class="circle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Chuyển đổi giao diện Sáng/Tối">
+          <i class="fas fa-moon"></i>
+        </button>
+        <button class="circle-btn" id="cartToggleBtn" onclick="toggleCartDrawer()" title="Xem giỏ hàng của tôi">
+          <i class="fas fa-shopping-bag"></i>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN APP SECTIONS
+       ========================================================================== -->
+  <main>
+    
+    <!-- Hero / Intro Banner Section -->
+    <section class="hero" id="homeHero">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <!-- Text and Search Container -->
+          <div class="hero-content">
+            <span class="badge badge-promo" style="margin-bottom: 12px; font-weight: 700; padding: 6px 14px;"><i class="fas fa-star"></i> GIẢM 20K CHO SINH VIÊN MỚI</span>
+            <h1>
+              Học Tập Hết Mình<br>
+              Ăn Ngon Cực Đỉnh Với <span>CampusEats</span>
+            </h1>
+            <p class="hero-description">
+              Đặt món ăn ngon, đồ uống mát lạnh từ các quán uy tín xung quanh trường. Giao siêu tốc đến tận Giảng đường, Ký túc xá hay Thư viện với chi phí cực sinh viên!
+            </p>
+            
+            <!-- Quick Search Bar -->
+            <div class="search-wrapper">
+              <input type="text" class="search-input-box" id="searchInput" placeholder="Tìm món ngon, nước uống, quán cơm sinh viên..." oninput="handleSearch()">
+              <button class="search-btn" id="searchButton" onclick="triggerSearchFocus()" title="Tìm kiếm">
+                <i class="fas fa-search"></i>
+              </button>
+            </div>
+            
+            <!-- Student badges / perks -->
+            <div class="hero-badges-row">
+              <div class="promo-mini-card">
+                <i class="fas fa-shipping-fast"></i>
+                <div class="promo-mini-info">
+                  <h5>Freeship Sinh Viên</h5>
+                  <p>Mã: FREESHIP</p>
+                </div>
+              </div>
+              <div class="promo-mini-card">
+                <i class="fas fa-moon"></i>
+                <div class="promo-mini-info">
+                  <h5>Đồng Hành Học Thi</h5>
+                  <p>Mã: CUDEM giảm 15%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Hero Graphics & Floating Widgets -->
+          <div class="hero-visual">
+            <div class="visual-bg-blob"></div>
+            <!-- Main round food image -->
+            <img src="assets/bun_cha.png" alt="Đồ ăn sinh viên thơm ngon" class="main-food-img" onerror="this.src='assets/hero_bg.png'">
+            
+            <!-- Floating cards representing interaction -->
+            <div class="floating-card-ui float-card-1">
+              <img src="assets/tra_sua_thai_xanh.png" alt="Trà sữa thái xanh">
+              <div class="float-card-txt">
+                <h4>Trà Sữa Thái Xanh</h4>
+                <p>Đang giao <i class="fas fa-motorcycle"></i></p>
+              </div>
+            </div>
+            
+            <div class="floating-card-ui float-card-2">
+              <img src="assets/com_ga_xoi_mo.png" alt="Cơm Gà Xối Mỡ">
+              <div class="float-card-txt">
+                <h4>Cơm Gà Xối Mỡ</h4>
+                <p>Đã giao thành công! 🎉</p>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- Foods explorer, filters & restaurants section -->
+    <section class="section" id="foodExplorer">
+      <div class="container">
+        
+        <!-- Header area of Section -->
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <h2>Món Ăn Ngon Quanh Trường</h2>
+            <p>Hôm nay bạn muốn thưởng thức món gì nào? Đặt ngay để sạc đầy năng lượng học tập!</p>
+          </div>
+        </div>
+        
+        <!-- Category Filter Buttons Scroll -->
+        <div class="category-pills" id="categoryPillsWrapper">
+          <button class="category-pill active" data-category="all" onclick="filterCategory('all', this)">
+            <i class="fas fa-border-all"></i> Tất Cả
+          </button>
+          <button class="category-pill" data-category="rice" onclick="filterCategory('rice', this)">
+            <i class="fas fa-utensils"></i> Cơm Trưa SV
+          </button>
+          <button class="category-pill" data-category="noodle" onclick="filterCategory('noodle', this)">
+            <i class="fas fa-bowl-food"></i> Bún / Phở / Mì
+          </button>
+          <button class="category-pill" data-category="drink" onclick="filterCategory('drink', this)">
+            <i class="fas fa-glass-water"></i> Trà Sữa / Cà Phê
+          </button>
+          <button class="category-pill" data-category="snack" onclick="filterCategory('snack', this)">
+            <i class="fas fa-cookie"></i> Ăn Vặt / Đồ Chiên
+          </button>
+        </div>
+        
+        <!-- Food Items Showcase Dynamic Grid -->
+        <div class="restaurant-grid" id="foodsGrid">
+          <!-- Filled by JavaScript dynamically in app.js -->
+        </div>
+        
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================================================
+       SHOPPING CART SIDE DRAWER
+       ========================================================================== -->
+  <div class="drawer-backdrop" id="cartDrawerBackdrop" onclick="toggleCartDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    
+    <!-- Header of Drawer -->
+    <div class="drawer-header">
+      <h3>Giỏ Hàng Của Tôi</h3>
+      <div class="drawer-close" onclick="toggleCartDrawer()" title="Đóng giỏ hàng">
+        <i class="fas fa-times"></i>
+      </div>
+    </div>
+    
+    <!-- Body list of items -->
+    <div class="drawer-body" id="cartDrawerBody">
+      <!-- List of Cart Cards dynamically loaded by JS -->
+    </div>
+    
+    <!-- Footer of Drawer with Promo & Calculator -->
+    <div class="drawer-footer" id="cartDrawerFooter">
+      
+      <!-- Promo code segment -->
+      <div class="promo-section">
+        <div class="promo-input-row">
+          <input type="text" class="promo-input" id="promoCodeInput" placeholder="Nhập mã giảm giá (SVNEW, CUDEM, FREESHIP)...">
+          <button class="btn btn-secondary" style="padding: 10px 18px; font-size: 0.85rem;" onclick="applyPromoCode()">Áp Dụng</button>
+        </div>
+        <div id="promoFeedback" class="promo-applied-msg"></div>
+      </div>
+      
+      <!-- Money calculations -->
+      <div style="margin-top: 16px;">
+        <div class="calc-row">
+          <span>Tạm Tính:</span>
+          <strong id="summarySubtotal">0đ</strong>
+        </div>
+        <div class="calc-row">
+          <span>Phí Giao Hàng (<span id="deliveryDistanceText" style="font-weight:600;">1.2 km</span>):</span>
+          <strong id="summaryDelivery">0đ</strong>
+        </div>
+        <div class="calc-row" id="discountRow" style="display: none;">
+          <span style="color: var(--primary);">Khuyến Mãi Học Tập:</span>
+          <strong id="summaryDiscount" style="color: var(--primary);">-0đ</strong>
+        </div>
+        <div class="calc-row total-row">
+          <span>Tổng Cộng:</span>
+          <strong id="summaryTotal">0đ</strong>
+        </div>
+        
+        <!-- Checkout submit -->
+        <button class="btn btn-primary" id="checkoutBtn" style="width: 100%; border-radius: var(--radius-md); padding: 16px;" onclick="startOrderSimulation()">
+          Đặt Hàng Ngay <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+      
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       INTERACTIVE FOOD CUSTOMIZATION MODAL (GLASSMORPHIC POPUP)
+       ========================================================================== -->
+  <div class="modal-backdrop" id="foodModalBackdrop" onclick="closeFoodModal()">
+    <div class="modal-card glass-panel" id="foodModalCard" onclick="event.stopPropagation()">
+      
+      <!-- Top banner & close button -->
+      <div class="modal-close-btn" onclick="closeFoodModal()" title="Đóng hộp thoại">
+        <i class="fas fa-times"></i>
+      </div>
+      <div class="modal-banner">
+        <img src="" alt="Món ăn tùy biến" class="modal-banner-img" id="modalFoodImg">
+        <div class="modal-banner-overlay"></div>
+      </div>
+      
+      <!-- Info and choices -->
+      <div class="modal-info">
+        <h2 class="modal-food-title" id="modalFoodTitle">Món Ăn Tên</h2>
+        <p class="modal-food-desc" id="modalFoodDesc">Mô tả chi tiết món ăn và các dưỡng chất mang lại cho cơ thể học sinh sinh viên năng lượng học tập.</p>
+        
+        <!-- Choice 1: Size options (Radio button) -->
+        <div class="topping-group">
+          <div class="topping-group-title">
+            Chọn kích cỡ
+            <span>Bắt buộc</span>
+          </div>
+          <div class="options-list">
+            <label class="option-item" onclick="updateModalPrice()">
+              <div class="option-item-left">
+                <input type="radio" name="foodSize" value="M" checked>
+                <span>Kích cỡ vừa (Size M)</span>
+              </div>
+              <span class="option-item-price">+0đ</span>
+            </label>
+            <label class="option-item" onclick="updateModalPrice()">
+              <div class="option-item-left">
+                <input type="radio" name="foodSize" value="L">
+                <span>Kích cỡ lớn (Size L)</span>
+              </div>
+              <span class="option-item-price" id="sizeLAdditionalPrice">+10.000đ</span>
+            </label>
+          </div>
+        </div>
+        
+        <!-- Choice 2: Drink Options OR Food Toppings (Rendered Dynamically) -->
+        <div class="topping-group" id="toppingsGroupWrapper">
+          <div class="topping-group-title">
+            Thêm topping hấp dẫn
+            <span>Tùy chọn</span>
+          </div>
+          <div class="options-list" id="modalToppingsList">
+            <!-- Filled dynamically in app.js -->
+          </div>
+        </div>
+      </div>
+      
+      <!-- Sticky footer checkout add -->
+      <div class="modal-footer">
+        <div class="quantity-control">
+          <div class="quantity-btn" onclick="adjustModalQty(-1)"><i class="fas fa-minus"></i></div>
+          <div class="quantity-value" id="modalQtyValue">1</div>
+          <div class="quantity-btn" onclick="adjustModalQty(1)"><i class="fas fa-plus"></i></div>
+        </div>
+        <button class="btn btn-primary" style="flex-grow: 1; padding: 14px;" id="modalAddBtn" onclick="addFoodToCart()">
+          Thêm vào giỏ - <span id="modalTotalPriceDisplay">0đ</span> <i class="fas fa-cart-plus"></i>
+        </button>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       REAL-TIME LIVE ORDER TRACKER SIMULATOR OVERLAY
+       ========================================================================== -->
+  <div class="order-tracker-overlay" id="orderTrackerOverlay">
+    <div class="tracker-card glass-panel" id="trackerCard">
+      
+      <!-- Confetti sparks canvas -->
+      <div class="confetti-canvas" id="confettiCanvas"></div>
+      
+      <!-- Simulation Status -->
+      <div id="trackerActiveState">
+        <div class="tracker-header">
+          <span class="badge badge-freeship" style="margin-bottom: 8px;"><i class="fas fa-bolt"></i> GIAO HÀNG SIÊU TỐC</span>
+          <h3>Theo Dõi Đơn Hàng Sinh Viên</h3>
+          <p>Mã đơn hàng: <strong id="trackerOrderId">#CE-94827</strong> | Giao đến: <strong id="trackerDestinationText" style="color:var(--primary);">Thư viện Tạ Quang Bửu</strong></p>
+        </div>
+        
+        <!-- Motorcycle Timeline Progress -->
+        <div class="timeline-path-wrapper">
+          <div class="timeline-bg-bar"></div>
+          <div class="timeline-fill-bar" id="trackerFillBar"></div>
+          
+          <!-- Moving Motorcycle Icon -->
+          <div class="shipper-bike-icon" id="trackerShipperBike">
+            <i class="fas fa-motorcycle"></i>
+          </div>
+          
+          <!-- Milestone Dots -->
+          <div class="timeline-milestones">
+            <div class="milestone-dot active" id="dotStep0" title="Nhận Đơn"></div>
+            <div class="milestone-dot" id="dotStep1" title="Chuẩn Bị"></div>
+            <div class="milestone-dot" id="dotStep2" title="Đang Giao"></div>
+            <div class="milestone-dot" id="dotStep3" title="Đã Giao"></div>
+          </div>
+        </div>
+        
+        <!-- Milestones text row -->
+        <div class="tracking-steps-desc">
+          <div class="step-desc-item active" id="textStep0">Nhận Đơn <span>Đã xác nhận</span></div>
+          <div class="step-desc-item" id="textStep1">Chuẩn Bị <span>Đang đun nấu</span></div>
+          <div class="step-desc-item" id="textStep2">Đang Giao <span>Shipper di chuyển</span></div>
+          <div class="step-desc-item" id="textStep3">Đã Giao <span>Nhận tại cổng</span></div>
+        </div>
+        
+        <!-- Detail Status Box card -->
+        <div class="active-status-card">
+          <div class="status-card-icon pulse" id="trackerStatusIcon">
+            <i class="fas fa-receipt"></i>
+          </div>
+          <div class="status-card-info">
+            <h5 id="trackerStatusTitle">Đang chờ nhà hàng chuẩn bị...</h5>
+            <p id="trackerStatusDesc">Cửa hàng đã tiếp nhận đơn của bạn. Món ăn đang chuẩn bị được chế biến tỉ mỉ bảo đảm giòn nóng.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Simulation Accomplished screen -->
+      <div class="celeb-screen" id="trackerCelebState">
+        <i class="fas fa-check-circle"></i>
+        <h4>Giao Hàng Thành Công!</h4>
+        <p>Đơn hàng đã được giao đến <strong id="celebDestination" style="color:var(--secondary);">Thư viện Tạ Quang Bửu</strong>. Chúc bạn có một bữa ăn ngon miệng và tràn đầy năng lượng học tập tốt!</p>
+        <button class="btn btn-primary" onclick="closeOrderTracker()" style="padding: 14px 30px;">Tuyệt Vời, Tiếp Tục Đặt Món <i class="fas fa-heart"></i></button>
+      </div>
+      
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       FOOTER SECTION
+       ========================================================================== -->
+  <footer class="footer" id="mainFooter">
+    <div class="container">
+      <div class="footer-grid">
+        
+        <!-- Left brand info -->
+        <div class="footer-brand">
+          <h4>CampusEats</h4>
+          <p>
+            Hệ thống cẩm nang quán ngon và đặt đồ ăn trực tuyến dành riêng cho giới trẻ học sinh sinh viên. Đem những bữa ăn chất lượng nhất, nóng hổi nhất đến bàn học của bạn chỉ trong vòng 15-20 phút.
+          </p>
+        </div>
+        
+        <!-- Middle useful links -->
+        <div class="footer-col">
+          <h5>Liên Kết Tiện Ích</h5>
+          <ul class="footer-links">
+            <li><a href="#" onclick="event.preventDefault(); window.scrollTo({top:0, behavior:'smooth'})">Trang Chủ</a></li>
+            <li><a href="#foodExplorer">Món Ăn Quanh Trường</a></li>
+            <li><a href="#" onclick="event.preventDefault(); toggleCartDrawer()">Giỏ Hàng Của Tôi</a></li>
+          </ul>
+        </div>
+        
+        <!-- Right contact / social links -->
+        <div class="footer-col">
+          <h5>Liên Hệ</h5>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:12px;"><i class="fas fa-envelope"></i> sv-order@campuseats.vn</p>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:18px;"><i class="fas fa-phone-alt"></i> +84 (24) 3666 9999</p>
+          <div class="social-links">
+            <div class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></div>
+            <div class="social-icon" title="Instagram"><i class="fab fa-instagram"></i></div>
+            <div class="social-icon" title="TikTok"><i class="fab fa-tiktok"></i></div>
+          </div>
+        </div>
+        
+      </div>
+      
+      <!-- Footer copyrighted line -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 CampusEats. Ứng dụng được thiết kế tỉ mỉ bởi Antigravity nhằm kiến tạo thế giới ẩm thực năng động cho học đường.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Logic Connect -->
+  <script src="app.js"></script>
+</body>
+</html>
